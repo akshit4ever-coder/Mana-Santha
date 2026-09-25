@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/UI/textarea";
 import { Package, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { PLACEHOLDER_IMAGE } from "@/lib/product-storage";
+import { PLACEHOLDER_IMAGE, PRODUCT_STORAGE_BUCKET } from "@/lib/product-storage";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/orders")({
@@ -304,11 +304,20 @@ function OrdersPage() {
                               alt={it.name || ""}
                               className="h-8 w-8 rounded object-cover"
                               onError={(e) => {
-                                // Replace missing or failing images with placeholder and log for diagnosis
                                 try {
                                   const img = e.currentTarget as HTMLImageElement;
                                   if (img && img.src && !img.src.includes(PLACEHOLDER_IMAGE)) {
-                                    if (import.meta.env.DEV) console.warn("Product image failed to load:", img.src, "— falling back to placeholder.");
+                                    if (import.meta.env.DEV) {
+                                      console.warn("Order image failed to load", {
+                                        orderId: o.id,
+                                        orderItemId: it.id,
+                                        productName: it.name,
+                                        variantName: it.variant_name ?? it.variant ?? null,
+                                        originalUrl: img.src,
+                                        isBlob: String(img.src).startsWith("blob:"),
+                                        isSupabaseStorage: String(img.src).includes(PRODUCT_STORAGE_BUCKET),
+                                      });
+                                    }
                                     img.onerror = null;
                                     img.src = PLACEHOLDER_IMAGE;
                                   }

@@ -57,6 +57,27 @@ export async function uploadProductImage(file: File, productName: string) {
   return buildImagePublicUrl(objectPath);
 }
 
+export async function uploadProductImages(files: File[], productName: string, baseFileName = 'product') {
+  const urls: string[] = [];
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+    const extension = (file.name.split('.').pop() || 'jpg').toLowerCase();
+    const safeExtension = extension === 'jpeg' ? 'jpg' : extension;
+    const fileName = `${baseFileName}-${i + 1}.${safeExtension}`;
+    const objectPath = `${buildProductFolderName(productName)}/${fileName}`;
+
+    const { error } = await supabase.storage.from(PRODUCT_STORAGE_BUCKET).upload(objectPath, file, {
+      cacheControl: '3600',
+      upsert: true,
+      contentType: file.type || undefined,
+    });
+
+    if (error) throw error;
+    urls.push(buildImagePublicUrl(objectPath));
+  }
+  return urls;
+}
+
 export async function uploadImageToBucket(file: File, folder: string, itemName: string, fileNameBase: string) {
   const folderName = slugifyProductName(itemName);
   const extension = (file.name.split(".").pop() || "jpg").toLowerCase();

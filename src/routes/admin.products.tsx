@@ -108,6 +108,75 @@ function AdminProducts() {
         }
         throw err;
       }
+
+      // Handle product_images if provided (upload new files, insert/update/delete rows)
+      if (Array.isArray(p.product_images)) {
+        try {
+          // Upload any File objects attached to items (client passed file objects are not serializable; ProductForm will pass file under _file)
+          for (let i = 0; i < p.product_images.length; i++) {
+            const img = p.product_images[i];
+            if (img?._file instanceof File) {
+              // compress and upload
+              const compressed = await compressImageFile(img._file);
+              const url = await uploadProductImage(compressed, payload.name || inserted?.name || payload.slug || String(productId));
+              p.product_images[i].image_url = url;
+              delete p.product_images[i]._file;
+            }
+          }
+
+          // Fetch existing image ids for this product
+          const { data: existing = [], error: fetchErr } = await supabase.from("product_images").select("id").eq("product_id", productId);
+          if (fetchErr) throw fetchErr;
+          const existingIds = (existing || []).map((r: any) => r.id);
+
+          const providedIds = p.product_images.filter((it: any) => it.id).map((it: any) => it.id);
+          const toDelete = existingIds.filter((id: string) => !providedIds.includes(id));
+          if (toDelete.length > 0) {
+            const { error: delErr } = await supabase.from("product_images").delete().in("id", toDelete);
+            if (delErr) throw delErr;
+          }
+
+          // Update existing and collect inserts
+          const inserts: any[] = [];
+          for (const it of p.product_images) {
+            const payloadImg = {
+              product_id: productId,
+              image_url: it.image_url,
+              alt_text: it.alt_text ?? null,
+              sort_order: Number(it.sort_order ?? 0) || 0,
+              is_primary: !!it.is_primary,
+            };
+
+            if (it.id) {
+              const { error: upErr } = await supabase.from("product_images").update(payloadImg).eq("id", it.id);
+              if (upErr) throw upErr;
+            } else {
+              inserts.push(payloadImg);
+            }
+          }
+
+          if (inserts.length > 0) {
+            const { error: insErr } = await supabase.from("product_images").insert(inserts);
+            if (insErr) throw insErr;
+          }
+
+          // Ensure only one primary image: if a primary exists in provided list, set others to false
+          const primary = p.product_images.find((it: any) => it.is_primary);
+          if (primary) {
+            // attempt to set other rows false
+            await supabase
+              .from("product_images")
+              .update({ is_primary: false })
+              .eq("product_id", productId)
+              .neq("image_url", primary.image_url);
+            // set primary true explicitly (in case it was just inserted/updated)
+            await supabase.from("product_images").update({ is_primary: true }).match({ product_id: productId, image_url: primary.image_url });
+          }
+        } catch (imgErr) {
+          console.error("product_images handling failed:", imgErr);
+          throw imgErr;
+        }
+      }
     },
   });
 
@@ -642,6 +711,7 @@ function ProductForm({
       stock: 0,
       max_qty: 20,
       image_url: "",
+      product_images: [],
       variant_option_name: "Size",
       product_variants: [],
       description: "",
@@ -685,6 +755,7 @@ function ProductForm({
       stock: 0,
       max_qty: 20,
       image_url: "",
+      product_images: initial?.product_images ?? [],
       variant_option_name: "Size",
       product_variants: [],
       description: "",
@@ -701,6 +772,10 @@ function ProductForm({
     setImagePreview(initial?.image_url ?? null);
     setImageError(null);
   }, [initial?.id, categories]);
+  
+  // product images gallery local state for previews and files
+  const [galleryFiles, setGalleryFiles] = useState<Record<number, File | null>>({});
+
   const set = (k: string, v: any) => setP((prev: any) => ({ ...prev, [k]: v }));
 
   // Variant image files: map by index
@@ -1074,6 +1149,46 @@ function ProductForm({
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Product images gallery */}
+      <div>
+        <Label>Product Images</Label>
+        <div className="mt-2 flex flex-wrap items-start gap-3">
+          {(p.product_images || []).map((img: any, idx: number) => (
+            <div key={img.id ?? idx} className="relative h-24 w-24 overflow-hidden rounded-lg border bg-muted flex items-center justify-center">
+              <img src={img.image_url || PLACEHOLDER_IMAGE} alt={img.alt_text || `Image ${idx + 1}`} className="h-full w-full object-cover" onError={(e:any)=>{e.currentTarget.src=PLACEHOLDER_IMAGE}} />
+              <div className="absolute left-1 top-1 flex gap-1">
+                <button type="button" className="rounded bg-white/80 p-1 text-xs" onClick={() => {
+                  // mark primary
+                  setP((prev:any) => ({ ...prev, product_images: (prev.product_images||[]).map((it:any,i:number)=> i===idx ? { ...it, is_primary: true } : { ...it, is_primary: false }) }));
+                }}>{img.is_primary ? 'Primary' : 'Set'}</button>
+              </div>
+              <div className="absolute right-1 top-1">
+                <button type="button" className="rounded bg-white/80 p-1 text-xs" onClick={() => {
+                  // remove from gallery (mark for deletion by removing from array)
+                  setP((prev:any) => ({ ...prev, product_images: (prev.product_images||[]).filter((_:any,i:number)=>i!==idx) }));
+                  setGalleryFiles((prev)=>{ const copy={...prev}; delete copy[idx]; return copy; });
+                }}>Remove</button>
+              </div>
+            </div>
+          ))}
+
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-lg border bg-muted flex items-center justify-center">
+            <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" id="product-gallery-upload" onChange={(e)=>{
+              const file = e.target.files?.[0];
+              if (!file) return;
+              if (!ALLOWED_IMAGE_TYPES.includes(file.type)) { toast.error('Only JPG, JPEG, PNG, and WEBP files are supported.'); return; }
+              if (file.size > MAX_IMAGE_SIZE_BYTES) { toast.error('Image must be 5MB or smaller.'); return; }
+              const _url = URL.createObjectURL(file);
+              const nextIdx = (p.product_images||[]).length;
+              setGalleryFiles((prev)=> ({ ...prev, [nextIdx]: file }));
+              setP((prev:any) => ({ ...prev, product_images: [...(prev.product_images||[]), { image_url: _url, alt_text: null, sort_order: nextIdx, is_primary: false, _file: file }] }));
+            }} />
+            <label htmlFor="product-gallery-upload" className="cursor-pointer text-xs text-muted-foreground">Add Image</label>
+          </div>
+        </div>
+        <p className="text-xs text-muted-foreground mt-2">Add multiple images; mark one as primary. Images uploaded on save.</p>
       </div>
 
       {/* Description */}
