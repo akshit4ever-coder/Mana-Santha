@@ -1,1 +1,0 @@
-import{n as e,t}from"./createServerFn-AHHJJ4Ow.js";var n=t({method:`POST`}).handler(e(`5821cb9ead3adbb08a59b5a6c100adde61ae055838c284660a050118a75bddc0`));export{n as updateOrderStatus};

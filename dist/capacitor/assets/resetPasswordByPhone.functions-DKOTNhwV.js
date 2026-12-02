@@ -1,1 +1,0 @@
-import{n as e,t}from"./createServerFn-AHHJJ4Ow.js";var n=t({method:`POST`}).handler(e(`2731c11d9c6df7e7eab0eb9a818441f94f968a8215a1d3a86b805bb8f832290f`));export{n as resetPasswordByPhone};
