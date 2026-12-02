@@ -427,7 +427,7 @@ function Home() {
     <div className="min-h-screen bg-[#faf9f5] text-[#17251b]">
       <Header />
 
-      <main className="mx-auto w-full max-w-[1500px] px-3 pb-10 sm:px-5 lg:px-6">
+      <main className="mx-auto w-full max-w-full overflow-x-clip px-3 pb-10 sm:px-5 lg:px-6 lg:max-w-[1500px]">
         <FestivalHero
           bannerImage={HeroImage}
           mobileBannerImage={HeroMobile}
@@ -484,7 +484,7 @@ function Home() {
           </div>
 
           {shopFreshLoading ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
@@ -547,7 +547,7 @@ function Home() {
           </div>
 
           {productsLoading ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}

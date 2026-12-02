@@ -1,6 +1,7 @@
 import React from "react";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/UI/button";
+import { navigateToAppRoute } from "@/lib/app-navigation";
 
 interface Props {
   children: React.ReactNode;
@@ -47,7 +48,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
                 <Button
                   onClick={() => {
                     this.setState({ hasError: false });
-                    window.location.href = "/";
+                    navigateToAppRoute(window, "/");
                   }}
                   className="w-full rounded-full"
                 >

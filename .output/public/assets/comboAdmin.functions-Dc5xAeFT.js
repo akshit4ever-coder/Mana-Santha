@@ -1,0 +1,1 @@
+import{t as e}from"./createServerFn-DKozGXLx.js";import{L as t}from"./index-DZil6VRp.js";var n=e({method:`POST`}).handler(t(`e2c566482813cc81abfffe42d3af39e7732d931338fb35a20481401f4c43c57a`));export{n as upsertCombo};

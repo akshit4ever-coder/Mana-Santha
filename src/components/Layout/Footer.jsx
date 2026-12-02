@@ -1,4 +1,5 @@
 import { Leaf } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function Footer() {
   return (
@@ -28,7 +29,8 @@ export function Footer() {
         <div>
           <h4 className="mb-3 text-sm font-semibold">Company</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li>About Mana Santa</li><li>Careers</li><li>Terms</li><li>Privacy</li>
+            <li>About Mana Santa</li><li>Careers</li><li>Terms</li>
+            <li><Link to="/privacy-policy" className="transition-colors hover:text-primary">Privacy</Link></li>
           </ul>
         </div>
       </div>

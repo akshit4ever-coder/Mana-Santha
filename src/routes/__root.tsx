@@ -51,7 +51,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0, viewport-fit=cover" },
       { title: "Mana Santa — Fresh Groceries Delivered to Your Doorstep" },
       { name: "description", content: "Shop fresh fruits, vegetables, dairy, kirana essentials and household needs online. Same-day delivery, best prices — Mana Santa." },
       { property: "og:title", content: "Mana Santa — Fresh Groceries Delivered" },

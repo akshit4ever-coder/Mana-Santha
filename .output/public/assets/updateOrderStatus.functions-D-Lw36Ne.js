@@ -1,0 +1,1 @@
+import{t as e}from"./createServerFn-DKozGXLx.js";import{L as t}from"./index-DZil6VRp.js";var n=e({method:`POST`}).handler(t(`d2586569b1be1c24d01d432446efe8f6a95d9456f6719cc69cc55fd9583f826a`));export{n as updateOrderStatus};

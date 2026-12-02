@@ -17,7 +17,7 @@ export function FestivalCategorySlider({
   };
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <button
         type="button"
         onClick={() => scroll(-1)}
@@ -47,7 +47,7 @@ export function FestivalCategorySlider({
             params={{
               slug: category.categorySlug,
             }}
-            className="group flex h-full w-[150px] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(34,73,44,0.08)] ring-1 ring-black/[0.04] transition hover:-translate-y-1 hover:shadow-[0_12px_25px_rgba(34,73,44,0.14)] sm:w-[175px] lg:w-[190px]"
+            className="group flex h-full w-[132px] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] bg-white shadow-[0_5px_18px_rgba(34,73,44,0.08)] ring-1 ring-black/[0.04] transition hover:-translate-y-1 hover:shadow-[0_12px_25px_rgba(34,73,44,0.14)] sm:w-[155px] md:w-[170px] lg:w-[190px]"
           >
             <div className="aspect-[1/0.88] overflow-hidden bg-[#f3f4ef]">
               <img

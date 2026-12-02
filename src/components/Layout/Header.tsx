@@ -57,17 +57,17 @@ export function Header() {
       </div>
 
       {/* Mobile top row */}
-      <div className="container mx-auto px-4 md:hidden">
+      <div className="w-full max-w-full overflow-hidden px-3 md:hidden">
         <div className="flex h-12 items-center justify-between gap-2 py-2">
-          <Link to="/" className="flex min-w-0 items-center gap-2.5">
-            <img src={LogoIcon} alt="Mana Santa logo" className="h-11 w-11 object-contain rounded-lg" />
-            <span className="truncate text-lg font-bold text-[#173522]">మన సంత</span>
+          <Link to="/" className="flex min-w-0 max-w-[58%] items-center gap-2.5">
+            <img src={LogoIcon} alt="Mana Santa logo" className="h-10 w-10 shrink-0 rounded-lg object-contain" />
+            <span className="truncate text-base font-bold text-[#173522]">మన సంత</span>
           </Link>
 
-          <div className="flex items-center gap-1.5">
-            <Button asChild variant="ghost" size="icon" className="relative"><Link to="/wishlist"><Heart className="h-5 w-5 text-[#176B3A]" />{wishlistCount > 0 && (<span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F97316] px-1 text-xs font-bold text-white">{wishlistCount}</span>)}</Link></Button>
-            <Button asChild variant="ghost" size="icon" className="relative"><Link to="/cart"><ShoppingCart className="h-5 w-5 text-[#176B3A]" />{cartCount > 0 && (<span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F97316] px-1 text-xs font-bold text-white">{cartCount}</span>)}</Link></Button>
-            <Button aria-label="Open menu" onClick={() => setIsMobileMenuOpen(true)} variant="ghost" size="icon" className="ml-0.5 flex h-9 w-9 items-center justify-center rounded-full border border-[#d9c9a4] bg-[#f4ead3] shadow-sm ring-1 ring-[#f3e2b6]">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <Button asChild variant="ghost" size="icon" className="relative h-9 w-9 shrink-0"><Link to="/wishlist"><Heart className="h-5 w-5 text-[#176B3A]" />{wishlistCount > 0 && (<span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F97316] px-1 text-xs font-bold text-white">{wishlistCount}</span>)}</Link></Button>
+            <Button asChild variant="ghost" size="icon" className="relative h-9 w-9 shrink-0"><Link to="/cart"><ShoppingCart className="h-5 w-5 text-[#176B3A]" />{cartCount > 0 && (<span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#F97316] px-1 text-xs font-bold text-white">{cartCount}</span>)}</Link></Button>
+            <Button aria-label="Open menu" onClick={() => setIsMobileMenuOpen(true)} variant="ghost" size="icon" className="ml-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#d9c9a4] bg-[#f4ead3] shadow-sm ring-1 ring-[#f3e2b6]">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="#173522" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             </Button>
           </div>
@@ -82,11 +82,11 @@ export function Header() {
         </form>
 
         {/* Mobile pills */}
-        <div className="mb-3 flex gap-3 overflow-x-auto">
-          <Link to="/daily-combo" className="shrink-0 rounded-full bg-[#238B45] px-4 py-2 text-sm font-semibold text-white">నేటి కాంబో</Link>
-          <a href="/shop-fresh" className="shrink-0 rounded-full bg-[#238B45] px-4 py-2 text-sm font-semibold text-white">Shop Fresh</a>
-          <a href="/kirana-essentials" className="shrink-0 rounded-full bg-[#F97316] px-4 py-2 text-sm font-semibold text-white shadow-sm">Kirana Essentials</a>
-          <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[11px] font-medium text-emerald-900">
+        <div className="-mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-0.5 scrollbar-none">
+          <Link to="/daily-combo" className="shrink-0 rounded-full bg-[#238B45] px-3 py-1.5 text-xs font-semibold text-white sm:text-sm">నేటి కాంబో</Link>
+          <Link to="/shop-fresh" className="shrink-0 rounded-full bg-[#238B45] px-3 py-1.5 text-xs font-semibold text-white sm:text-sm">Shop Fresh</Link>
+          <Link to="/kirana-essentials" className="shrink-0 rounded-full bg-[#F97316] px-3 py-1.5 text-xs font-semibold text-white shadow-sm sm:text-sm">Kirana Essentials</Link>
+          <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-medium text-emerald-900 sm:text-[11px]">
             {cutoffStatus.isAfterCutoff ? "Orders now for tomorrow delivery" : "Order before 7:30 PM for today’s delivery"}
           </span>
         </div>

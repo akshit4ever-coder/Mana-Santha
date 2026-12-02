@@ -18,6 +18,7 @@ import { Route as DailyComboRouteImport } from './routes/daily-combo'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as KiranaEssentialsRouteImport } from './routes/kirana-essentials'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ShopFreshRouteImport } from './routes/shop-fresh'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -80,6 +81,11 @@ const KiranaEssentialsRoute = KiranaEssentialsRouteImport.update({
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SearchRoute = SearchRouteImport.update({
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop-fresh': typeof ShopFreshRoute
   '/wishlist': typeof WishlistRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop-fresh': typeof ShopFreshRoute
   '/wishlist': typeof WishlistRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/search': typeof SearchRoute
   '/shop-fresh': typeof ShopFreshRoute
   '/wishlist': typeof WishlistRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
+    | '/privacy-policy'
     | '/search'
     | '/shop-fresh'
     | '/wishlist'
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
+    | '/privacy-policy'
     | '/search'
     | '/shop-fresh'
     | '/wishlist'
@@ -329,6 +340,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
+    | '/privacy-policy'
     | '/search'
     | '/shop-fresh'
     | '/wishlist'
@@ -359,6 +371,7 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   KiranaEssentialsRoute: typeof KiranaEssentialsRoute
   OrdersRoute: typeof OrdersRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SearchRoute: typeof SearchRoute
   ShopFreshRoute: typeof ShopFreshRoute
   WishlistRoute: typeof WishlistRoute
@@ -429,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/orders'
       fullPath: '/orders'
       preLoaderRoute: typeof OrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/search': {
@@ -604,6 +624,7 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   KiranaEssentialsRoute: KiranaEssentialsRoute,
   OrdersRoute: OrdersRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   SearchRoute: SearchRoute,
   ShopFreshRoute: ShopFreshRoute,
   WishlistRoute: WishlistRoute,

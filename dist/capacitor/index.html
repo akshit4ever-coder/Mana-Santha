@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mana Santa</title>
+    <script>
+      // Mobile shell: if there is a deployed web site, redirect there; otherwise, load the SPA shell.
+      (function () {
+        const fallback = '/';
+        const remote = (import.meta.env.VITE_MOBILE_SITE_URL || '');
+        if (remote) {
+          // Optional: redirect to production web URL for live content
+          // location.replace(remote);
+        }
+      })();
+    </script>
+    <style>html,body{width:100%;max-width:100%;min-height:100%;margin:0;overflow-x:hidden}body{font-family:system-ui,Arial;display:block}#app{width:100%;max-width:100%;overflow-x:hidden}</style>
+    <script type="module" crossorigin src="./assets/index-C8vzyYAf.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/client-BhOzVawn.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-BrzbrZAU.js">
+    <link rel="modulepreload" crossorigin href="./assets/invariant-DEEwAagU.js">
+    <link rel="modulepreload" crossorigin href="./assets/link-UO1vHIEO.js">
+    <link rel="modulepreload" crossorigin href="./assets/qss-Bqk2G4CH.js">
+    <link rel="modulepreload" crossorigin href="./assets/root-DLTE-HSj.js">
+    <link rel="modulepreload" crossorigin href="./assets/redirect-Dhm19zUi.js">
+    <link rel="stylesheet" crossorigin href="./assets/styles-CiU9etki.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

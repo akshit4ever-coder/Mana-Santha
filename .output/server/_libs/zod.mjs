@@ -3530,7 +3530,7 @@ ZodSet.create;
 ZodFunction.create;
 ZodLazy.create;
 ZodLiteral.create;
-ZodEnum.create;
+var enumType = ZodEnum.create;
 ZodNativeEnum.create;
 ZodPromise.create;
 ZodEffects.create;
@@ -3539,4 +3539,4 @@ ZodNullable.create;
 ZodEffects.createWithPreprocess;
 ZodPipeline.create;
 //#endregion
-export { stringType as n, objectType as t };
+export { objectType as n, stringType as r, enumType as t };

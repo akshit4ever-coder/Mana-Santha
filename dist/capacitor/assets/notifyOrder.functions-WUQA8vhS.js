@@ -1,0 +1,1 @@
+import{n as e,t}from"./createServerFn-AHHJJ4Ow.js";var n=t({method:`POST`}).handler(e(`3b98f8498b0ac39ab4daa2c6b1e4c95a9cb87aaef4e41bcacb23360176fc0bb2`)),r=t({method:`POST`}).handler(e(`769c8903ea50c4e54f5b43b79d6f1ce4d36b2f42b08d7114f81c40ee9f7bb1c0`));export{n as notifyOrder,r as notifyOrderCancellation};

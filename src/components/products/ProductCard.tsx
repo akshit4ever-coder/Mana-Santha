@@ -55,14 +55,14 @@ export function ProductCard({ product }: { product: any }) {
   };
 
   return (
-    <div className="group relative flex h-full min-h-[420px] flex-col overflow-hidden rounded-xl border border-[#edf2ea] bg-card shadow-card transition-all hover:-translate-y-0.5 hover:shadow-glow">
-      <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-[1/1.02] overflow-hidden bg-secondary/40">
+    <div className="group relative flex h-full min-h-[300px] w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#edf2ea] bg-card shadow-card transition-all hover:-translate-y-0.5 hover:shadow-glow sm:min-h-[360px] md:min-h-[380px] lg:min-h-[400px]">
+      <Link to="/product/$slug" params={{ slug: product.slug }} className="relative block aspect-square overflow-hidden bg-secondary/40 sm:aspect-[1/1.02]">
         <img
           src={selectedVariant?.image_url || firstVariant?.image_url || product.image_url || PLACEHOLDER_IMAGE}
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 sm:object-cover"
           onError={(e: any) => {
             e.currentTarget.src = PLACEHOLDER_IMAGE;
           }}
@@ -74,9 +74,9 @@ export function ProductCard({ product }: { product: any }) {
           <div className="absolute inset-0 flex items-center justify-center bg-background/70 text-sm font-semibold">Out of stock</div>
         )}
       </Link>
-      <div className="flex flex-1 flex-col gap-1 p-3">
+      <div className="flex flex-1 min-w-0 flex-col gap-1 p-3">
         <div className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{product.brand}</div>
-        <Link to="/product/$slug" params={{ slug: product.slug }} className="line-clamp-2 min-h-[38px] text-sm font-medium leading-snug hover:text-primary">
+        <Link to="/product/$slug" params={{ slug: product.slug }} className="line-clamp-2 min-h-[38px] break-words text-sm font-medium leading-snug text-[#1d2e22] hover:text-primary">
           {product.name}
         </Link>
         <div className="text-xs text-muted-foreground">{product.weight ?? product.unit}</div>
@@ -94,25 +94,25 @@ export function ProductCard({ product }: { product: any }) {
             ))}
           </div>
         )}
-        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
-          <div>
+        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+          <div className="min-w-0">
             <div className="text-base font-bold">{formatINR(displayPrice)}</div>
             {pct > 0 && <div className="text-xs text-muted-foreground line-through">{formatINR(displayMrp)}</div>}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Button
               type="button"
               size="icon"
               variant={isWish ? "default" : "outline"}
               aria-label={isWish ? "Remove from wishlist" : "Add to wishlist"}
-              className={`h-9 w-9 rounded-full ${isWish ? "bg-primary text-primary-foreground" : "border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"}`}
+              className={`h-9 w-9 shrink-0 rounded-full ${isWish ? "bg-primary text-primary-foreground" : "border-primary/30 text-primary hover:bg-primary hover:text-primary-foreground"}`}
               onClick={handleWishlistToggle}
               disabled={wish.isLoading}
             >
               <Heart className={`h-4 w-4 ${isWish ? "fill-current" : ""}`} />
             </Button>
             {item ? (
-              <div className="flex items-center gap-1 rounded-full bg-primary text-primary-foreground">
+              <div className="flex shrink-0 items-center gap-1 rounded-full bg-primary text-primary-foreground">
                 <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full text-primary-foreground hover:bg-primary-glow/40 hover:text-primary-foreground"
                   onClick={() => update.mutate({ id: (item as any).id, quantity: (item as any).quantity - 1 })}>
                   <Minus className="h-3.5 w-3.5" />
@@ -157,7 +157,7 @@ export function ProductCard({ product }: { product: any }) {
                     unit: selectedVariant.unit ?? product.unit,
                   } : undefined });
                 }}
-                className={`h-9 rounded-full border-primary/30 font-semibold text-primary hover:bg-primary hover:text-primary-foreground ${isRestricted ? "cursor-not-allowed opacity-60" : ""}`}
+                className={`h-9 shrink-0 rounded-full border-primary/30 px-3 font-semibold text-primary hover:bg-primary hover:text-primary-foreground ${isRestricted ? "cursor-not-allowed opacity-60" : ""}`}
               >
                 {add.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "ADD"}
               </Button>

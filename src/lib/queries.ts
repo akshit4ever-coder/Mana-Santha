@@ -11,6 +11,7 @@ import {
   validateRiceRule,
 } from "@/lib/cart-rules";
 import { toast } from "sonner";
+import { navigateToAppRoute } from "@/lib/app-navigation";
 
 export const useCategories = () =>
   useQuery({
@@ -438,7 +439,7 @@ export function useAddToCart(userId?: string) {
       if (!userId) {
         if (typeof window !== "undefined") {
           const redirect = encodeURIComponent(`${window.location.pathname}${window.location.search}` || "/");
-          window.location.assign(`/auth?redirect=${redirect}`);
+          navigateToAppRoute(window, `/auth?redirect=${redirect}`);
         }
         return;
       }

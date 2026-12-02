@@ -28,7 +28,7 @@ export function FestivalProducts({
   }
 
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <button
         type="button"
         onClick={() => scroll(-1)}
@@ -54,7 +54,7 @@ export function FestivalProducts({
         {visibleProducts.map((product: any) => (
           <div
             key={product.id}
-            className="h-full w-[185px] shrink-0 sm:w-[205px] lg:w-[220px]"
+            className="h-full w-[150px] shrink-0 snap-start sm:w-[170px] md:w-[190px] lg:w-[220px]"
           >
             <ProductCard product={product} />
           </div>

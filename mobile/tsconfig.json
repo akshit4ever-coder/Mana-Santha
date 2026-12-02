@@ -1,0 +1,16 @@
+{
+  // Vite's `root` for the Capacitor build is `mobile/`, so `vite-tsconfig-paths`
+  // resolves this directory's tsconfig instead of the project-root one. Without
+  // this file the plugin fails to parse a non-existent `mobile/tsconfig.json` and
+  // the `@/*` -> `src/*` alias is only resolved by accident, via the root config.
+  //
+  // `paths` are re-declared (not inherited) because entries in an extended config
+  // are resolved relative to the file that declares them.
+  "extends": "../tsconfig.json",
+  "include": ["**/*.ts", "**/*.tsx", "../vite.mobile.config.ts"],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["../src/*"]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+import{t as e}from"./createServerFn-DKozGXLx.js";import{L as t}from"./index-DZil6VRp.js";var n=e({method:`POST`}).handler(t(`eb13faa37431209b1eff913458093db5164eccfbabc251d3b28af01fded04681`)),r=e({method:`POST`}).handler(t(`f295ff655ac2fff557efc7f4aea42e28df22f3ce9331914a3ea697d14b72d2b3`));export{n as notifyOrder,r as notifyOrderCancellation};
