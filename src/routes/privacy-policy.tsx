@@ -22,24 +22,24 @@ const sections = [
     content: (
       <>
         <p>
-          This Privacy Policy describes how the Mana Santa website and mobile application handle information. The website and app operate under the Mana Santa name.
+          Mana Santa (మన సంత) is a grocery shopping and delivery platform operated by <strong>CONTALK SOLUTIONS PVT. LTD.</strong>
         </p>
         <p>
-          Privacy, account and support requests can be sent by email to{" "}
-          <a className="font-medium text-primary underline underline-offset-4" href="mailto:manasanta2026@gmail.com">
-            manasanta2026@gmail.com
-          </a>
-          {" "}or by phone at{" "}
-          <a className="font-medium text-primary underline underline-offset-4" href="tel:+918099222790">
-            +91 80992 22790
-          </a>
-          .
+          CONTALK SOLUTIONS PVT. LTD. is responsible for operating the Mana Santa website and mobile application and handling personal information as described in this Privacy Policy.
         </p>
         <p>
-          A registered business address and legal entity/developer name have not been verified in the application source. Those details should be added here after business confirmation.
+          <strong>Privacy and customer support contact</strong>
         </p>
         <p>
-          Developer contact address: Uppalapadu, Kamavarapukota, Eluru - 534449, Andhra Pradesh, India.
+          Email: <a className="font-medium text-primary underline underline-offset-4" href="mailto:manasanta2026@gmail.com">manasanta2026@gmail.com</a><br />
+          Phone: <a className="font-medium text-primary underline underline-offset-4" href="tel:+918099222790">+91 80992 22790</a>
+        </p>
+        <p>
+          <strong>Mana Santa wear house and delivery location</strong><br />
+          Uppalapadu, Kamavarapukota, Eluru - 534449, Andhra Pradesh, India.
+        </p>
+        <p>
+          The shop and delivery location listed above is provided for customer and delivery-related purposes. It is not represented as the registered or corporate address of CONTALK SOLUTIONS PVT. LTD.
         </p>
       </>
     ),
