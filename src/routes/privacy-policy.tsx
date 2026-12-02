@@ -1,6 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Footer } from "@/components/Layout/Footer";
-import { Header } from "@/components/Layout/Header";
 
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
@@ -164,10 +162,16 @@ const sections = [
           Address, profile, cart, wishlist, order and delivery information is retained in Supabase according to the application’s operational and legal requirements. Exact legal or automated retention periods have not been verified in the source code.
         </p>
         <p>
-          The inspected website and mobile source do not contain a supported in-app account-deletion workflow. Signing out only ends the local or server session; it does not delete an account or all associated data. Deletion or correction requests can be sent to the privacy contact above for manual review. The business must confirm whether and how requests can be fulfilled.
+          Customers may delete their own account from Mana Santa app Settings or from the authenticated <a className="font-medium text-primary underline underline-offset-4" href="https://www.mana-santa.com/delete-account">Delete Account webpage</a>. Signing out or uninstalling the app does not delete the account.
         </p>
         <p>
-          Customers can generally update or remove saved addresses where address-management controls are available. Guest-cart data in browser local storage can be cleared by clearing the browser’s site data.
+          Account deletion removes or anonymizes profile information, saved addresses, cart items, wishlist items, notifications, reviews, coupon usage, OTP records and the Supabase login account. An admin or delivery account cannot be deleted through the customer deletion process.
+        </p>
+        <p>
+          Account deletion is blocked while an order is pending, confirmed, packed or out for delivery. Once no active order remains, completed, cancelled or refunded orders may be retained in anonymized form for accounting, fraud prevention, delivery and legal obligations. Retained order records do not retain the customer's name, phone number, email or address snapshot.
+        </p>
+        <p>
+          Customers can also request deletion or correction by email through the privacy contact above. Identity verification may be required before a request is processed.
         </p>
       </>
     ),
@@ -214,7 +218,6 @@ const sections = [
 function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
       <main className="container mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <article className="rounded-2xl border border-border bg-card px-5 py-7 shadow-card sm:px-8 sm:py-10 lg:px-12">
           <div className="border-b border-border pb-6">
@@ -244,7 +247,6 @@ function PrivacyPolicy() {
           </div>
         </article>
       </main>
-      <Footer />
     </div>
   );
 }

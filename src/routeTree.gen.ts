@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as DailyComboRouteImport } from './routes/daily-combo'
+import { Route as DeleteAccountRouteImport } from './routes/delete-account'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as KiranaEssentialsRouteImport } from './routes/kirana-essentials'
 import { Route as OrdersRouteImport } from './routes/orders'
@@ -66,6 +67,11 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const DailyComboRoute = DailyComboRouteImport.update({
   id: '/daily-combo',
   path: '/daily-combo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeleteAccountRoute = DeleteAccountRouteImport.update({
+  id: '/delete-account',
+  path: '/delete-account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -186,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/daily-combo': typeof DailyComboRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/daily-combo': typeof DailyComboRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
@@ -246,6 +254,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/daily-combo': typeof DailyComboRoute
+  '/delete-account': typeof DeleteAccountRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/kirana-essentials': typeof KiranaEssentialsRoute
   '/orders': typeof OrdersRoute
@@ -278,6 +287,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/daily-combo'
+    | '/delete-account'
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/daily-combo'
+    | '/delete-account'
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
@@ -337,6 +348,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/daily-combo'
+    | '/delete-account'
     | '/forgot-password'
     | '/kirana-essentials'
     | '/orders'
@@ -368,6 +380,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   DailyComboRoute: typeof DailyComboRoute
+  DeleteAccountRoute: typeof DeleteAccountRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   KiranaEssentialsRoute: typeof KiranaEssentialsRoute
   OrdersRoute: typeof OrdersRoute
@@ -421,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/daily-combo'
       fullPath: '/daily-combo'
       preLoaderRoute: typeof DailyComboRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/delete-account': {
+      id: '/delete-account'
+      path: '/delete-account'
+      fullPath: '/delete-account'
+      preLoaderRoute: typeof DeleteAccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -621,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   DailyComboRoute: DailyComboRoute,
+  DeleteAccountRoute: DeleteAccountRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   KiranaEssentialsRoute: KiranaEssentialsRoute,
   OrdersRoute: OrdersRoute,
