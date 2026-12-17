@@ -33,7 +33,17 @@ function DeleteAccountPage() {
     });
 
     if (error || !data?.success) {
-      setMessage(error?.message || data?.error || "Unable to delete account. Please try again.");
+      let message = error?.message || data?.error || "Unable to delete account. Please try again.";
+      try {
+        const context = (error as any)?.context;
+        if (context?.json) {
+          const body = await context.json();
+          if (body?.error) message = String(body.error);
+        }
+      } catch {
+        // Keep the generic message if the response body cannot be read.
+      }
+      setMessage(message);
       setDeleting(false);
       return;
     }

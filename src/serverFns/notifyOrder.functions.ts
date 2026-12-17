@@ -3,18 +3,23 @@ import type {
   OrderCancellationNotificationPayload,
   OrderNotificationPayload,
 } from "../../api/lib/sendOrderEmail";
-import { supabase } from "@/integrations/supabase/client";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 export const notifyOrder = createServerFn({
   method: "POST",
 })
+  .middleware([requireSupabaseAuth])
   .validator((data: { orderId: string }) => data)
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
     try {
-      const { data: savedOrder, error: orderError } = await supabase
+      // Use the request-scoped client built from the validated bearer token,
+      // not the browser singleton, which has no server-side session state.
+      // The user_id filter makes the ownership constraint explicit alongside RLS.
+      const { data: savedOrder, error: orderError } = await context.supabase
         .from("orders")
         .select("*, order_items(*)")
         .eq("id", data.orderId)
+        .eq("user_id", context.userId)
         .maybeSingle();
 
       if (orderError || !savedOrder) {
@@ -54,7 +59,7 @@ export const notifyOrder = createServerFn({
             .filter(Boolean)
             .join(", ") || "Not available",
         deliveryDate: savedOrder.delivery_date,
-        orderItems: items.map((item: any) => ({
+        orderItems: items.map((item) => ({
           name: String(item.name || "Product"),
           size: item.variant_name || item.unit || undefined,
           quantity: Number(item.quantity || 0),
@@ -65,7 +70,7 @@ export const notifyOrder = createServerFn({
           ),
         })),
         quantity: items.reduce(
-          (sum: number, item: any) => sum + Number(item.quantity || 0),
+          (sum, item) => sum + Number(item.quantity || 0),
           0,
         ),
         totalAmount: Number(savedOrder.total || 0),

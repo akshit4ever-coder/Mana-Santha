@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "028028e7-1114-4866-ba73-98b046eba4ec"
+      }
+    },
+    "android": {
+      "package": "com.manasanta.tanstack_start_ts"
+    }
+  }
+}
